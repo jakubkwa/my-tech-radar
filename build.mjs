@@ -1,6 +1,6 @@
 // Makes the files that GitHub Pages publishes:
 //   dist/index.html                       the radar's own page, in English
-//   dist/embed-pl.html, embed-en.html     only the radar, for quasoft-site to put on its own page
+//   dist/embed-pl.html, embed-en.html     a short version for quasoft-site: lists only after a click
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { renderRadar } from './radar.mjs';
 
@@ -37,6 +37,6 @@ ${renderRadar(data, 'en')}
 mkdirSync(dist, { recursive: true });
 writeFileSync(new URL('index.html', dist), page);
 for (const lang of ['pl', 'en']) {
-  writeFileSync(new URL(`embed-${lang}.html`, dist), renderRadar(data, lang, 3));
+  writeFileSync(new URL(`embed-${lang}.html`, dist), renderRadar(data, lang, { headingLevel: 3, short: true }));
 }
 console.log(`Built the radar with ${data.blips.length} technologies.`);

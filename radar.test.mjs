@@ -44,3 +44,8 @@ test('every dot has a name for the label and a line in the list', () => {
     assert.ok(html.includes(`<li class="tr-item" data-n="${blip.number}">`), blip.name);
   }
 });
+
+test('only the short version hides its lists', () => {
+  assert.match(renderRadar(data, 'pl', { short: true }), /^<div class="tech-radar tr-short">/);
+  assert.match(renderRadar(data, 'pl'), /^<div class="tech-radar">/);
+});
