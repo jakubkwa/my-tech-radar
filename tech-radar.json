@@ -11,7 +11,7 @@
       "description": ""
     },
     {
-      "name": "ASP .NET Core",
+      "name": "ASP.NET Core",
       "quadrant": "Development",
       "ring": "experienced",
       "isNew": false,
@@ -39,6 +39,13 @@
       "description": ""
     },
     {
+      "name": "Software Architecture",
+      "quadrant": "Development",
+      "ring": "experienced",
+      "isNew": true,
+      "description": ""
+    },
+    {
       "name": "DDD",
       "quadrant": "Development",
       "ring": "intermediate",
@@ -46,7 +53,7 @@
       "description": ""
     },
     {
-      "name": "ASP .NET Web API",
+      "name": "ASP.NET Web API",
       "quadrant": "Development",
       "ring": "intermediate",
       "isNew": false,
@@ -109,6 +116,13 @@
       "description": ""
     },
     {
+      "name": "Astro",
+      "quadrant": "Development",
+      "ring": "basics",
+      "isNew": true,
+      "description": ""
+    },
+    {
       "name": "WPF",
       "quadrant": "Development",
       "ring": "forgotten",
@@ -165,7 +179,7 @@
       "description": ""
     },
     {
-      "name": "SpecFlow",
+      "name": "SpecFlow / Reqnroll",
       "quadrant": "Test",
       "ring": "experienced",
       "isNew": false,
@@ -174,7 +188,7 @@
     {
       "name": "Cypress",
       "quadrant": "Test",
-      "ring": "intermediate",
+      "ring": "forgotten",
       "isNew": false,
       "description": ""
     },
@@ -256,6 +270,20 @@
       "description": ""
     },
     {
+      "name": "Azure",
+      "quadrant": "Infrastructure",
+      "ring": "intermediate",
+      "isNew": true,
+      "description": ""
+    },
+    {
+      "name": "AWS",
+      "quadrant": "Infrastructure",
+      "ring": "intermediate",
+      "isNew": true,
+      "description": ""
+    },
+    {
       "name": "Oracle",
       "quadrant": "Infrastructure",
       "ring": "basics",
@@ -316,6 +344,20 @@
       "quadrant": "Others",
       "ring": "intermediate",
       "isNew": false,
+      "description": ""
+    },
+    {
+      "name": "Azure DevOps",
+      "quadrant": "Others",
+      "ring": "intermediate",
+      "isNew": true,
+      "description": ""
+    },
+    {
+      "name": "AI coding agents",
+      "quadrant": "Others",
+      "ring": "intermediate",
+      "isNew": true,
       "description": ""
     },
     {
