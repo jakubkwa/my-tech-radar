@@ -1,12 +1,8 @@
 {
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "node --openssl-legacy-provider ./node_modules/tech-radar-generator/bin/tech-radar-generator ./tech-radar.json ./dist"
-  },
-  "dependencies": {
-    "tech-radar-generator": "0.5.2"
-  },
-  "overrides": {
-    "node-sass": "npm:sass@1.32.13"
+    "test": "node --test",
+    "build": "node --test && node build.mjs"
   }
 }
