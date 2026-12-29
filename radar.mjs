@@ -47,8 +47,11 @@ export function placeBlips(data) {
   );
 }
 
-/** headingLevel is the level of the quadrant names: 2 gives <h2>, with the ring names in <h3>. */
-export function renderRadar(data, lang, headingLevel = 2) {
+/**
+ * headingLevel is the level of the quadrant names: 2 gives <h2>, with the ring names in <h3>.
+ * short hides the lists until the visitor picks a quarter. Without JavaScript they always show.
+ */
+export function renderRadar(data, lang, { headingLevel = 2, short = false } = {}) {
   const t = texts[lang];
   const label = (key) => escapeHtml(t[key] ?? key);
   const blips = placeBlips(data);
@@ -73,7 +76,7 @@ export function renderRadar(data, lang, headingLevel = 2) {
     .concat(data.quadrants.map((quadrant, q) => `<button type="button" data-q="${q}" aria-pressed="false">${label(quadrant)}</button>`))
     .join('');
 
-  return `<div class="tech-radar">
+  return `<div class="tech-radar${short ? ' tr-short' : ''}">
 <style>${styles}</style>
 <div class="tr-buttons" hidden>${buttons}</div>
 <div class="tr-view">
@@ -123,8 +126,10 @@ function browserScript(root) {
     mark(n);
   }
 
+  root.classList.add('tr-ready');
   root.querySelector('.tr-buttons').hidden = false;
-  buttons.forEach((b) => b.addEventListener('click', () => zoom(b.dataset.q)));
+  // A second click on the same button goes back to the whole radar.
+  buttons.forEach((b) => b.addEventListener('click', () => zoom(root.dataset.zoom === b.dataset.q ? '' : b.dataset.q)));
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape') zoom(''); });
 
   root.querySelectorAll('.tr-dot').forEach((dot) => {
@@ -176,6 +181,12 @@ const styles = `
 ${[0, 1, 2, 3].map((q) => `[data-zoom="${q}"] .tr-dot:not([data-q="${q}"]) { opacity: 0; pointer-events: none; }
 [data-zoom="${q}"] section:not([data-q="${q}"]) { display: none; }`).join('\n')}
 @media (prefers-reduced-motion: reduce) { .tr-zoom, .tr-dot { transition: none; } }
+/* The short version shows a list only after a quarter is picked. */
+.tr-short.tr-ready:not([data-zoom]) .tr-lists { display: none; }
+.tr-short.tr-ready:not([data-zoom]) figure { margin-bottom: 0; }
 /* On phones the numbers would be too small to read, so only the lists stay. */
-@media (max-width: 600px) { .tech-radar figure, .tr-buttons { display: none; } }
+@media (max-width: 600px) {
+  .tech-radar figure, .tech-radar:not(.tr-short) .tr-buttons, .tr-buttons button[data-q=""] { display: none; }
+  [data-zoom] .tr-view { display: block; }
+}
 `;
